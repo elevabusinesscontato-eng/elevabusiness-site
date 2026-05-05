@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eleva Business: Acelere seu Negócio</title>
+  <meta name="description" content="Eleva Business acelera empresas com estratégia, gestão de redes sociais, produção de conteúdo e tráfego pago. Parceria com Inspira Studio para soluções de IA."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #080808;
+      --white: #f0ede8;
+      --green: #1a4a2e;
+      --green-mid: #245e3a;
+      --green-light: #2f7a4b;
+      --green-glow: #3a9660;
+      --accent: #2e6b42;
+      --gold: #c8a45a;
+      --gold-light: #dfc07d;
+      --border: rgba(58,150,96,0.18);
+      --border-h: rgba(58,150,96,0.4);
+      --card: rgba(255,255,255,0.025);
+      --text-muted: rgba(240,237,232,0.5);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+    ::-webkit-scrollbar{display:none}
+    body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none;line-height:1.6}
+
+    /* CURSOR */
+    .cursor{position:fixed;width:10px;height:10px;background:var(--green-glow);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s ease;mix-blend-mode:difference}
+    .cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid var(--green-light);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s ease,width .2s,height .2s;opacity:.6}
+    .cursor-ring.hovered{width:60px;height:60px;opacity:1;border-color:var(--green-glow)}
+    @media(max-width:768px){.cursor,.cursor-ring{display:none}body{cursor:auto}}
+
+    /* NOISE */
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:100;opacity:.35}
+
+    /* NAVBAR */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:22px 60px;transition:background .35s,padding .3s}
+    nav.scrolled{background:rgba(8,8,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 60px}
+    .nav-logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+    .nav-logo .logo-main{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.15em;color:var(--white)}
+    .nav-logo .logo-sub{font-family:'Syne',sans-serif;font-size:.5rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--green-glow);margin-top:-2px}
+    .nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+    .nav-links a{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:rgba(240,237,232,.6);transition:color .3s;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--green-glow);transition:width .3s}
+    .nav-links a:hover{color:var(--white)}
+    .nav-links a:hover::after{width:100%}
+    .nav-cta{font-family:'Syne',sans-serif!important;font-size:.75rem!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;text-decoration:none!important;color:var(--black)!important;background:var(--green-glow);padding:10px 22px;border-radius:2px;transition:background .3s,transform .2s!important}
+    .nav-cta:hover{background:var(--green-light);transform:translateY(-1px)!important}
+    .nav-cta::after{display:none!important}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;z-index:201}
+    .burger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:transform .3s,opacity .3s}
+    .burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .burger.active span:nth-child(2){opacity:0}
+    .burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    @media(max-width:900px){
+      nav{padding:18px 24px}
+      nav.scrolled{padding:12px 24px}
+      .nav-links{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,8,8,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateX(100%);transition:transform .3s;z-index:199}
+      .nav-links.open{transform:translateX(0)}
+      .nav-links a{font-size:1.1rem}
+      .burger{display:flex}
+    }
+
+    /* HERO */
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:140px 60px 80px;overflow:hidden}
+    .hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(42,106,66,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(42,106,66,.05) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 0%,transparent 100%)}
+    .hero-orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+    .orb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(26,74,46,.45) 0%,transparent 70%);top:-100px;right:-100px;animation:orbFloat 8s ease-in-out infinite}
+    .orb-2{width:400px;height:400px;background:radial-gradient(circle,rgba(58,150,96,.12) 0%,transparent 70%);bottom:100px;left:-50px;animation:orbFloat 11s ease-in-out infinite reverse}
+    .orb-3{width:300px;height:300px;background:radial-gradient(circle,rgba(200,164,90,.08) 0%,transparent 70%);top:40%;right:20%;animation:orbFloat 9s ease-in-out infinite 2s}
+    @keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+    .hero-content{position:relative;z-index:2;max-width:900px}
+    .hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--green-glow);border:1px solid rgba(58,150,96,.3);padding:6px 16px;border-radius:100px;margin-bottom:36px;animation:fadeUp .8s ease both}
+    .hero-tag::before{content:'';width:6px;height:6px;background:var(--green-glow);border-radius:50%;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+    .hero-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9.5vw,9rem);line-height:.9;letter-spacing:.02em;margin-bottom:32px;animation:fadeUp .8s .15s ease both}
+    .hero-headline .line-white{display:block;color:var(--white)}
+    .hero-headline .line-green{display:block;color:var(--green-glow)}
+    .hero-headline .line-outline{display:block;-webkit-text-stroke:1.5px rgba(240,237,232,.2);color:transparent}
+    .hero-sub{font-size:1.05rem;line-height:1.75;color:rgba(240,237,232,.55);max-width:500px;margin-bottom:52px;font-weight:300;animation:fadeUp .8s .3s ease both}
+    .hero-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;animation:fadeUp .8s .45s ease both}
+    .btn-primary{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--black);background:var(--green-glow);padding:16px 36px;border-radius:2px;transition:background .3s,transform .2s,box-shadow .3s}
+    .btn-primary:hover{background:#4db870;transform:translateY(-2px);box-shadow:0 12px 40px rgba(58,150,96,.35)}
+    .btn-primary svg{transition:transform .3s}
+    .btn-primary:hover svg{transform:translateX(4px)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:rgba(240,237,232,.6);border-bottom:1px solid rgba(240,237,232,.2);padding-bottom:2px;transition:color .3s,border-color .3s}
+    .btn-ghost:hover{color:var(--white);border-color:var(--white)}
+    .hero-stats{position:absolute;right:60px;bottom:80px;display:flex;flex-direction:column;gap:32px;animation:fadeUp .8s .6s ease both}
+    .stat-item{text-align:right}
+    .stat-number{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;color:var(--white)}
+    .stat-number span{color:var(--green-glow)}
+    .stat-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(240,237,232,.4);font-family:'Syne',sans-serif;font-weight:600}
+    .scroll-line{position:absolute;bottom:40px;left:60px;display:flex;align-items:center;gap:14px;font-family:'Syne',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,237,232,.3)}
+    .scroll-line::before{content:'';width:48px;height:1px;background:rgba(240,237,232,.2)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:768px){
+      .hero{padding:120px 24px 100px}
+      .hero-headline{font-size:clamp(3rem,11vw,5rem)}
+      .hero-sub{font-size:.9rem}
+      .hero-actions{flex-direction:column;align-items:flex-start}
+      .btn-primary,.btn-ghost{width:100%;justify-content:center}
+      .hero-stats{position:static;flex-direction:row;gap:32px;margin-top:52px;justify-content:flex-start}
+      .stat-item{text-align:left}
+      .scroll-line{display:none}
+    }
+
+    /* MARQUEE */
+    .marquee-wrap{border-top:1px solid rgba(42,106,66,.2);border-bottom:1px solid rgba(42,106,66,.2);background:var(--green);overflow:hidden;padding:16px 0}
+    .marquee-track{display:flex;animation:marquee 22s linear infinite;white-space:nowrap}
+    .marquee-item{display:inline-flex;align-items:center;gap:20px;padding:0 32px;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.15em;color:rgba(240,237,232,.7)}
+    .marquee-dot{width:5px;height:5px;background:var(--green-glow);border-radius:50%}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* SECTION COMMONS */
+    section{padding:130px 60px;position:relative}
+    .section-label{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--green-glow);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+    .section-label::before{content:'';width:28px;height:1px;background:var(--green-glow)}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,5rem);line-height:1;letter-spacing:.03em;margin-bottom:80px}
+    .section-title span{color:var(--green-glow)}
+    @media(max-width:768px){section{padding:80px 24px}}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+    .reveal.in-view{opacity:1;transform:translateY(0)}
+    .reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+    .reveal-left.in-view{opacity:1;transform:translateX(0)}
+    .reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+    .reveal-right.in-view{opacity:1;transform:translateX(0)}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+    /* SERVICES */
+    .services{background:linear-gradient(180deg,transparent 0%,rgba(26,74,46,.04) 50%,transparent 100%)}
+    .services-intro{margin-bottom:0}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:0}
+    .service-card{background:rgba(255,255,255,.02);border:1px solid var(--border);padding:52px 44px;position:relative;overflow:hidden;transition:background .4s,border-color .4s,transform .3s;cursor:default}
+    .service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--green-glow),transparent);transform:scaleX(0);transition:transform .4s}
+    .service-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top left,rgba(58,150,96,.06) 0%,transparent 60%);opacity:0;transition:opacity .4s}
+    .service-card:hover{background:rgba(26,74,46,.18);border-color:var(--border-h);transform:translateY(-4px)}
+    .service-card:hover::before{transform:scaleX(1)}
+    .service-card:hover::after{opacity:1}
+    .service-number{font-family:'Bebas Neue',sans-serif;font-size:5rem;line-height:1;color:rgba(42,106,66,.15);margin-bottom:28px;transition:color .4s}
+    .service-card:hover .service-number{color:rgba(58,150,96,.28)}
+    .service-icon{width:48px;height:48px;background:var(--green);border-radius:4px;display:flex;align-items:center;justify-content:center;margin-bottom:28px;transition:background .3s;color:var(--green-glow)}
+    .service-card:hover .service-icon{background:var(--green-mid)}
+    .service-name{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin-bottom:16px;color:var(--white)}
+    .service-desc{font-size:.9rem;line-height:1.7;color:var(--text-muted);font-weight:300}
+    .service-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+    .tag{font-family:'Syne',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green-glow);border:1px solid rgba(58,150,96,.25);padding:4px 12px;border-radius:100px}
+    @media(max-width:768px){
+      .services-grid{grid-template-columns:1fr}
+      .service-card{padding:32px 24px}
+    }
+
+    /* WHY */
+    .why{padding:130px 60px;background:linear-gradient(180deg,transparent 0%,rgba(26,74,46,.06) 50%,transparent 100%)}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+    .why-visual{position:relative}
+    .why-card-main{background:var(--green);border-radius:4px;padding:52px 48px;position:relative;overflow:hidden}
+    .why-card-main::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(58,150,96,.25) 0%,transparent 70%);pointer-events:none}
+    .why-card-accent{position:absolute;bottom:-28px;right:-28px;background:rgba(8,8,8,.96);border:1px solid rgba(58,150,96,.22);border-radius:4px;padding:24px 32px;display:flex;align-items:center;gap:16px}
+    .accent-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--green-glow);line-height:1}
+    .accent-txt{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,237,232,.5);max-width:100px}
+    .big-quote{font-family:'Bebas Neue',sans-serif;font-size:5rem;line-height:1;color:rgba(58,150,96,.15);margin-bottom:-20px}
+    .why-text{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;line-height:1.35;color:var(--white)}
+    .why-text span{color:var(--green-glow)}
+    .why-points{margin-top:52px;display:flex;flex-direction:column;gap:24px}
+    .why-point{display:flex;align-items:flex-start;gap:18px}
+    .point-icon{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:var(--green-glow)}
+    .point-txt h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:4px;color:var(--white)}
+    .point-txt p{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+    @media(max-width:768px){
+      .why{padding:80px 24px}
+      .why-grid{grid-template-columns:1fr;gap:64px}
+      .why-card-accent{position:static;margin-top:20px;width:fit-content}
+    }
+
+    /* PROCESS */
+    .process{padding:130px 60px}
+    .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:80px}
+    .step{padding:44px 36px;border:1px solid var(--border);position:relative;transition:border-color .3s,background .3s}
+    .step:hover{border-color:var(--border-h);background:rgba(26,74,46,.1)}
+    .step:not(:last-child)::after{content:'→';position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:rgba(58,150,96,.3);font-size:1.4rem;z-index:1}
+    .step-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(42,106,66,.18);line-height:1;margin-bottom:20px}
+    .step h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin-bottom:12px;color:var(--white)}
+    .step p{font-size:.83rem;color:rgba(240,237,232,.45);line-height:1.65}
+    @media(max-width:768px){
+      .process{padding:80px 24px}
+      .process-steps{grid-template-columns:1fr;gap:2px}
+      .step:not(:last-child)::after{display:none}
+    }
+
+    /* RESULTS */
+    .results{padding:100px 60px;background:linear-gradient(180deg,transparent 0%,rgba(26,74,46,.05) 50%,transparent 100%)}
+    .results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:60px}
+    .result-item{padding:48px 36px;border:1px solid var(--border);text-align:center;transition:border-color .3s,background .3s}
+    .result-item:hover{border-color:var(--border-h);background:rgba(26,74,46,.1)}
+    .result-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;line-height:1;color:var(--green-glow)}
+    .result-label{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-top:10px}
+    @media(max-width:768px){
+      .results{padding:80px 24px}
+      .results-grid{grid-template-columns:1fr 1fr}
+      .result-item{padding:32px 20px}
+      .result-num{font-size:3rem}
+    }
+
+    /* PARTNERSHIP SECTION — INSPIRA STUDIO */
+    .partnership{padding:140px 60px;background:linear-gradient(135deg,rgba(8,8,8,1) 0%,rgba(26,74,46,.08) 50%,rgba(8,8,8,1) 100%);position:relative;overflow:hidden}
+    .partnership::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(42,106,66,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(42,106,66,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 20%,transparent 100%)}
+    .partnership-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+    .partnership-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(200,164,90,.08);border:1px solid rgba(200,164,90,.25);color:var(--gold);font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:24px}
+    .partnership-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+    .partnership-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,4.5vw,4.2rem);line-height:1;letter-spacing:.02em;margin-bottom:24px;color:var(--white)}
+    .partnership-title span{color:var(--green-glow)}
+    .partnership-text{font-size:.95rem;color:var(--text-muted);line-height:1.8;margin-bottom:36px;font-weight:300}
+    .logos-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+    .brand-logo{display:flex;flex-direction:column;line-height:1}
+    .brand-logo .b-main{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.12em}
+    .brand-logo .b-sub{font-family:'Syne',sans-serif;font-size:.45rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;margin-top:-2px}
+    .brand-eleva .b-main{color:var(--green-glow)}
+    .brand-eleva .b-sub{color:rgba(58,150,96,.6)}
+    .brand-inspira .b-main{color:var(--white)}
+    .brand-inspira .b-sub{color:rgba(240,237,232,.5)}
+    .plus-sep{font-size:1.6rem;font-weight:900;color:rgba(240,237,232,.2)}
+    .partnership-highlight{background:rgba(200,164,90,.06);border:1px solid rgba(200,164,90,.2);border-radius:4px;padding:18px 24px;display:flex;align-items:flex-start;gap:14px}
+    .p-hl-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+    .p-hl-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;color:var(--gold-light);margin-bottom:4px}
+    .p-hl-text{font-size:.82rem;color:var(--text-muted);line-height:1.55}
+
+    /* Inspira cards */
+    .inspira-cards{display:flex;flex-direction:column;gap:20px}
+    .inspira-card{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:2px;padding:32px 36px;position:relative;overflow:hidden;transition:border-color .3s,background .3s,transform .3s}
+    .inspira-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green-glow);transform:scaleY(0);transform-origin:bottom;transition:transform .4s}
+    .inspira-card:hover{border-color:var(--border-h);background:rgba(26,74,46,.1);transform:translateX(6px)}
+    .inspira-card:hover::before{transform:scaleY(1)}
+    .inspira-card-header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+    .inspira-card-icon{width:40px;height:40px;background:var(--green);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--green-glow);flex-shrink:0;font-size:1.1rem}
+    .inspira-card-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--white)}
+    .inspira-card-badge{font-family:'Syne',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green-glow);border:1px solid rgba(58,150,96,.3);padding:3px 10px;border-radius:100px;margin-left:auto}
+    .inspira-card-desc{font-size:.87rem;color:var(--text-muted);line-height:1.65;margin-bottom:16px}
+    .inspira-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .inspira-tag{font-family:'Syne',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(58,150,96,.8);border:1px solid rgba(58,150,96,.2);padding:3px 10px;border-radius:100px}
+    @media(max-width:768px){
+      .partnership{padding:80px 24px}
+      .partnership-inner{grid-template-columns:1fr;gap:48px}
+      .logos-row{gap:14px}
+    }
+
+    /* CTA */
+    .cta-section{padding:120px 60px;text-align:center;position:relative;overflow:hidden}
+    .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 100%,rgba(26,74,46,.35) 0%,transparent 70%);pointer-events:none}
+    .cta-section::after{content:'ELEVA';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(8rem,20vw,22rem);color:rgba(26,74,46,.06);letter-spacing:.15em;pointer-events:none;white-space:nowrap}
+    .cta-content{position:relative;z-index:2}
+    .cta-section .section-label{justify-content:center}
+    .cta-section .section-label::before{display:none}
+    .cta-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,7rem);line-height:1;margin:20px 0 32px}
+    .cta-headline span{color:var(--green-glow)}
+    .cta-sub{font-size:1rem;color:var(--text-muted);max-width:480px;margin:0 auto 52px;line-height:1.7}
+    .btn-wa{display:inline-flex;align-items:center;gap:14px;background:#25D366;color:#fff;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;padding:18px 40px;border-radius:2px;box-shadow:0 8px 32px rgba(37,211,102,.25);transition:transform .25s,box-shadow .25s,background .25s}
+    .btn-wa:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(37,211,102,.4);background:#1ebe5a}
+    .cta-guarantees{display:flex;justify-content:center;gap:32px;margin-top:48px;flex-wrap:wrap}
+    .cta-guarantee{display:flex;align-items:center;gap:8px;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,237,232,.5)}
+    .guarantee-dot{width:5px;height:5px;background:var(--green-glow);border-radius:50%}
+    @media(max-width:768px){
+      .cta-section{padding:80px 24px}
+      .cta-headline{font-size:clamp(2.4rem,8vw,3.5rem)}
+      .btn-wa{width:100%;justify-content:center;font-size:.85rem}
+      .cta-guarantees{flex-direction:column;gap:12px;align-items:center}
+    }
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--border);padding:70px 60px 40px;background:#040412}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:56px}
+    .footer-brand{display:flex;flex-direction:column;line-height:1;margin-bottom:18px}
+    .footer-brand .fb-main{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.15em;color:var(--white)}
+    .footer-brand .fb-sub{font-family:'Syne',sans-serif;font-size:.5rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--green-glow)}
+    .footer-desc{font-size:.88rem;color:var(--text-muted);line-height:1.75;max-width:360px}
+    .footer-col-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--white);margin-bottom:20px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+    .footer-links a{color:var(--text-muted);text-decoration:none;font-size:.88rem;transition:color .2s}
+    .footer-links a:hover{color:var(--green-glow)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .footer-copy{font-size:.8rem;color:rgba(240,237,232,.3)}
+    .footer-social{display:flex;gap:12px}
+    .social-btn{width:36px;height:36px;border:1px solid var(--border);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.05em;color:var(--text-muted);text-decoration:none;transition:border-color .2s,color .2s}
+    .social-btn:hover{border-color:var(--green-glow);color:var(--green-glow)}
+    @media(max-width:768px){
+      footer{padding:60px 24px 32px}
+      .footer-grid{grid-template-columns:1fr;gap:40px}
+      .footer-bottom{flex-direction:column;text-align:center}
+    }
+
+    /* LOGO SVG */
+    .nav-logo-img{height:46px;width:auto;display:block}
+    .footer-logo-img{height:42px;width:auto;display:block}
+    .partner-logo-img{height:34px;width:auto;display:block}
+    @media(max-width:768px){
+      .nav-logo-img{height:36px}
+      .footer-logo-img{height:34px}
+      .partner-logo-img{height:28px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="ELEVA%20BUSINESS.svg" alt="Eleva Business" class="nav-logo-img">
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#parceria">Parceria</a></li>
+    <li><a href="https://wa.me/5585992745746" class="nav-cta">Diagnóstico Grátis</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Aceleradora de Negócios</div>
+    <h1 class="hero-headline">
+      <span class="line-white">Empresas crescem</span>
+      <span class="line-green">com estratégia.</span>
+      <span class="line-white">Com direção para crescer.</span>
+    </h1>
+    <p class="hero-sub">A Eleva acelera empresas através de marketing, tecnologia e inteligência. Diagnóstico gratuito para o seu negócio, sem enrolação e com estratégia real.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5585992745746" class="btn-primary">
+        Diagnóstico Gratuito
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#processo" class="btn-ghost">Como aceleramos →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">+<span class="counter" data-target="30">0</span></div>
+      <div class="stat-label">Clientes Atendidos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">+<span class="counter" data-target="2.8" data-dec="1">0</span><span>x</span></div>
+      <div class="stat-label">Crescimento Médio</div>
+    </div>
+  </div>
+  <div class="scroll-line">Scroll para explorar</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Estratégia Digital <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Gestão de Redes Sociais <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Produção de Conteúdo <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tráfego Pago <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Posicionamento de Marca <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Consultoria Estratégica <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Inteligência Artificial <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Estratégia Digital <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Gestão de Redes Sociais <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Produção de Conteúdo <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tráfego Pago <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Posicionamento de Marca <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Consultoria Estratégica <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Inteligência Artificial <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES — OS 4 PILARES -->
+<section class="services" id="servicos">
+  <div class="section-label reveal">Os 4 pilares</div>
+  <h2 class="section-title reveal d1">Nossas <span>Soluções</span></h2>
+  <div class="services-grid">
+    <div class="service-card reveal d1">
+      <div class="service-number">01</div>
+      <div class="service-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      </div>
+      <div class="service-name">Estratégia e Posicionamento</div>
+      <p class="service-desc">Diagnóstico preciso do seu negócio, mapeamento da concorrência e construção de um posicionamento de marca que diferencia, atrai e converte. Sem achismos: apenas dados, método e direção clara.</p>
+      <div class="service-tags">
+        <span class="tag">Diagnóstico</span>
+        <span class="tag">Branding</span>
+        <span class="tag">Posicionamento</span>
+        <span class="tag">Go-to-Market</span>
+      </div>
+    </div>
+    <div class="service-card reveal d2">
+      <div class="service-number">02</div>
+      <div class="service-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 4s-3 5-8 5-9-3-9-3 2 7 7 8 10-2 10-10z"/><path d="M2 20c0-4 3-6 8-6s8 2 8 6"/></svg>
+      </div>
+      <div class="service-name">Gestão da Rede Social</div>
+      <p class="service-desc">Gestão estratégica das suas redes com foco em crescimento real, engajamento qualificado e consistência de marca que gera autoridade, relacionamento e vendas, todo mês, todo dia.</p>
+      <div class="service-tags">
+        <span class="tag">Instagram</span>
+        <span class="tag">Facebook</span>
+        <span class="tag">LinkedIn</span>
+        <span class="tag">TikTok</span>
+      </div>
+    </div>
+    <div class="service-card reveal d1">
+      <div class="service-number">03</div>
+      <div class="service-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.869V15.13a1 1 0 01-1.447.9L15 14M3 8h12a1 1 0 011 1v6a1 1 0 01-1 1H3a1 1 0 01-1-1V9a1 1 0 011-1z"/></svg>
+      </div>
+      <div class="service-name">Produção de Conteúdo</div>
+      <p class="service-desc">Conteúdo estratégico que educa, engaja e converte. Roteiros, artes, vídeos e copies criados para posicionar sua marca como referência no mercado e acelerar o ciclo de vendas.</p>
+      <div class="service-tags">
+        <span class="tag">Vídeos</span>
+        <span class="tag">Reels</span>
+        <span class="tag">Copywriting</span>
+        <span class="tag">Design</span>
+      </div>
+    </div>
+    <div class="service-card reveal d2">
+      <div class="service-number">04</div>
+      <div class="service-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="service-name">Tráfego Pago</div>
+      <p class="service-desc">Campanhas de performance no Meta Ads e Google Ads que levam sua oferta às pessoas certas, no momento certo, com ROI mensurável, escalável e transparente, da verba à venda.</p>
+      <div class="service-tags">
+        <span class="tag">Meta Ads</span>
+        <span class="tag">Google Ads</span>
+        <span class="tag">ROI</span>
+        <span class="tag">Performance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ELEVA -->
+<section class="why" id="sobre">
+  <div class="why-grid">
+    <div class="why-visual reveal-left">
+      <div class="why-card-main">
+        <div class="big-quote">"</div>
+        <div class="why-text">
+          Empresas travam por<br/>
+          falta de <span>estratégia.</span>
+        </div>
+      </div>
+      <div class="why-card-accent">
+        <div class="accent-num">3x</div>
+        <div class="accent-txt">Crescimento médio em 90 dias</div>
+      </div>
+    </div>
+    <div class="reveal-right d2">
+      <div class="section-label">Por que a Eleva</div>
+      <h2 class="section-title" style="margin-bottom:12px;">Resultados<br/><span>reais.</span></h2>
+      <p style="font-size:.95rem;color:var(--text-muted);line-height:1.75;margin-bottom:0;font-weight:300;max-width:460px;">Marketing sem direção não gera vendas. Crescimento precisa de método: diagnóstico preciso, estratégia clara e execução que escala. É exatamente isso que a Eleva entrega.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="point-icon">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="point-txt">
+            <h4>Diagnóstico antes de qualquer coisa</h4>
+            <p>Entendemos seu negócio, sua audiência e seus concorrentes antes de criar qualquer ação.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="point-icon">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="point-txt">
+            <h4>Método com resultado comprovado</h4>
+            <p>Estratégias validadas em mais de 30 empresas de diferentes segmentos e tamanhos.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="point-icon">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="point-txt">
+            <h4>Parceria, não prestação de serviço</h4>
+            <p>Crescemos junto com você. Seus resultados são nossos resultados, com alinhamento total.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="processo">
+  <div class="section-label reveal">Como funciona</div>
+  <h2 class="section-title reveal d1">O caminho para<br/><span>acelerar.</span></h2>
+  <div class="process-steps">
+    <div class="step reveal d1">
+      <div class="step-num">01</div>
+      <h3>Diagnóstico</h3>
+      <p>Analisamos seu negócio, mercado, concorrentes e oportunidades. Uma visão 360° para enxergar o que os outros não veem.</p>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-num">02</div>
+      <h3>Estratégia</h3>
+      <p>Criamos um plano personalizado com metas claras, canais definidos e ações priorizadas por impacto e velocidade de resultado.</p>
+    </div>
+    <div class="step reveal d3">
+      <div class="step-num">03</div>
+      <h3>Execução</h3>
+      <p>Colocamos a estratégia em prática com uma equipe especializada em marketing, conteúdo, tráfego e tecnologia trabalhando pela sua empresa.</p>
+    </div>
+    <div class="step reveal d4">
+      <div class="step-num">04</div>
+      <h3>Escala</h3>
+      <p>Analisamos os dados em tempo real, otimizamos o que funciona e escalamos os resultados de forma sustentável e previsível.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="resultados">
+  <div style="text-align:center;margin-bottom:0">
+    <div class="section-label reveal" style="justify-content:center">
+      <span style="width:28px;height:1px;background:var(--green-glow);display:block"></span>
+      Resultados
+    </div>
+    <h2 class="section-title reveal d1" style="text-align:center;margin-bottom:60px">Números que <span>comprovam.</span></h2>
+  </div>
+  <div class="results-grid">
+    <div class="result-item reveal d1">
+      <div class="result-num">+<span class="counter" data-target="30">0</span></div>
+      <div class="result-label">Empresas Aceleradas</div>
+    </div>
+    <div class="result-item reveal d2">
+      <div class="result-num"><span class="counter" data-target="2.8" data-dec="1">0</span>x</div>
+      <div class="result-label">Crescimento Médio</div>
+    </div>
+    <div class="result-item reveal d3">
+      <div class="result-num"><span class="counter" data-target="90">0</span></div>
+      <div class="result-label">Dias para ver resultados</div>
+    </div>
+    <div class="result-item reveal d4">
+      <div class="result-num"><span class="counter" data-target="98">0</span>%</div>
+      <div class="result-label">Clientes Satisfeitos</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCERIA ESTRATÉGICA — INSPIRA STUDIO -->
+<section class="partnership" id="parceria">
+  <div class="partnership-inner">
+    <div class="reveal-left">
+      <div class="partnership-badge">
+        🤝 Parceria Estratégica
+      </div>
+      <h2 class="partnership-title">Eleva + Inspira Studio<br/><span>= Solução Completa</span></h2>
+      <p class="partnership-text">A Eleva Business e a Inspira Studio formam uma parceria estratégica para oferecer um ecossistema completo de crescimento. Marketing estratégico aliado à tecnologia de inteligência artificial, tudo integrado para levar seu negócio ao próximo nível.</p>
+      <div class="logos-row">
+        <div class="brand-logo brand-eleva">
+          <img src="ELEVA%20BUSINESS.svg" alt="Eleva Business" class="partner-logo-img">
+        </div>
+        <div class="plus-sep">+</div>
+        <div class="brand-logo brand-inspira">
+          <img src="inspira.svg" alt="Inspira Studio" class="partner-logo-img">
+        </div>
+      </div>
+      <div class="partnership-highlight">
+        <div class="p-hl-icon">⚡</div>
+        <div>
+          <div class="p-hl-title">Crescimento até 4x mais rápido</div>
+          <div class="p-hl-text">Empresas que utilizam ambas as soluções registram crescimento até 4x maior que a média de mercado, combinando marketing estratégico com automação inteligente.</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right d2">
+      <div class="section-label" style="margin-bottom:24px">Soluções Inspira Studio</div>
+      <div class="inspira-cards">
+        <!-- Agente de IA -->
+        <div class="inspira-card">
+          <div class="inspira-card-header">
+            <div class="inspira-card-icon">🤖</div>
+            <div class="inspira-card-title">Agente de IA para WhatsApp</div>
+            <span class="inspira-card-badge">Destaque</span>
+          </div>
+          <p class="inspira-card-desc">Assistente inteligente 24/7 treinado com os dados do seu negócio. Atende, qualifica e converte clientes automaticamente no WhatsApp, sem depender de equipe humana.</p>
+          <div class="inspira-tags">
+            <span class="inspira-tag">24h Online</span>
+            <span class="inspira-tag">Setup 48h</span>
+            <span class="inspira-tag">Qualificação de Leads</span>
+            <span class="inspira-tag">+312% em Vendas</span>
+          </div>
+        </div>
+        <!-- RAVIS -->
+        <div class="inspira-card">
+          <div class="inspira-card-header">
+            <div class="inspira-card-icon">💼</div>
+            <div class="inspira-card-title">RAVIS: Consultor de IA</div>
+            <span class="inspira-card-badge">Exclusivo</span>
+          </div>
+          <p class="inspira-card-desc">Seu consultor pessoal de negócios no WhatsApp. Tire dúvidas, tome decisões estratégicas e aprenda a empreender com uma IA especialista disponível a qualquer hora.</p>
+          <div class="inspira-tags">
+            <span class="inspira-tag">100% no WhatsApp</span>
+            <span class="inspira-tag">Consultoria 24h</span>
+            <span class="inspira-tag">Para Empreendedores</span>
+          </div>
+        </div>
+        <!-- Sites -->
+        <div class="inspira-card">
+          <div class="inspira-card-header">
+            <div class="inspira-card-icon">🌐</div>
+            <div class="inspira-card-title">Criação de Sites Profissionais</div>
+          </div>
+          <p class="inspira-card-desc">Sites modernos, rápidos e otimizados para conversão. Design exclusivo, SEO integrado, responsivo e conectado ao WhatsApp: sua presença digital que realmente vende.</p>
+          <div class="inspira-tags">
+            <span class="inspira-tag">Design Exclusivo</span>
+            <span class="inspira-tag">SEO Otimizado</span>
+            <span class="inspira-tag">Alta Performance</span>
+            <span class="inspira-tag">Responsivo</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:28px">
+        <a href="https://wa.me/5585992745746" class="btn-primary" style="display:inline-flex">
+          Conhecer as Soluções de IA
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <div class="cta-content">
+    <div class="section-label reveal">Pronto para crescer?</div>
+    <h2 class="cta-headline reveal d1">Seu negócio pode<br/><span>ir mais longe.</span></h2>
+    <p class="cta-sub reveal d2">Fale com nossa equipe. Faça um diagnóstico gratuito e descubra o que está travando o crescimento da sua empresa, além de como destravar agora.</p>
+    <div class="reveal d3">
+      <a href="https://wa.me/5585992745746" class="btn-wa">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M11.95 0C5.354 0 0 5.354 0 11.95c0 2.1.549 4.07 1.508 5.785L0 24l6.455-1.694A11.894 11.894 0 0011.95 23.9C18.546 23.9 23.9 18.546 23.9 11.95 23.9 5.354 18.546 0 11.95 0zm0 21.808a9.856 9.856 0 01-5.024-1.375l-.36-.214-3.73.978.996-3.647-.235-.374A9.829 9.829 0 012.092 11.95c0-5.44 4.418-9.858 9.858-9.858 5.44 0 9.858 4.418 9.858 9.858 0 5.44-4.418 9.858-9.858 9.858z"/>
+        </svg>
+        Diagnóstico Gratuito no WhatsApp
+      </a>
+    </div>
+    <div class="cta-guarantees reveal d4">
+      <div class="cta-guarantee"><span class="guarantee-dot"></span>Resposta em até 2 horas</div>
+      <div class="cta-guarantee"><span class="guarantee-dot"></span>Diagnóstico sem compromisso</div>
+      <div class="cta-guarantee"><span class="guarantee-dot"></span>Estratégia personalizada</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img src="ELEVA%20BUSINESS.svg" alt="Eleva Business" class="footer-logo-img">
+      </div>
+      <p class="footer-desc">Aceleramos empresas com estratégia de marketing, gestão de redes sociais, produção de conteúdo e tráfego pago, aliados à tecnologia de inteligência artificial da Inspira Studio.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Serviços</div>
+      <ul class="footer-links">
+        <li><a href="#servicos">Estratégia e Posicionamento</a></li>
+        <li><a href="#servicos">Gestão da Rede Social</a></li>
+        <li><a href="#servicos">Produção de Conteúdo</a></li>
+        <li><a href="#servicos">Tráfego Pago</a></li>
+        <li><a href="#parceria">Parceria Inspira Studio</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contato</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/5585992745746">WhatsApp</a></li>
+        <li><a href="mailto:elevabusiness.contato@gmail.com">elevabusiness.contato@gmail.com</a></li>
+        <li><a href="#sobre">Sobre a Eleva</a></li>
+        <li><a href="#parceria">Inspira Studio</a></li>
+      </ul>
+      <div style="margin-top:24px">
+        <a href="https://wa.me/5585992745746" class="btn-primary" style="display:inline-flex;font-size:.75rem;padding:11px 20px">
+          Diagnóstico Grátis
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Eleva Business. Todos os direitos reservados.</span>
+    <div class="footer-social">
+      <a href="#" class="social-btn">Ig</a>
+      <a href="#" class="social-btn">Fb</a>
+      <a href="#" class="social-btn">Lk</a>
+      <a href="#" class="social-btn">Tk</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+if(cursor && ring){
+  let cx=0,cy=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    cx=e.clientX;cy=e.clientY;
+    cursor.style.left=cx+'px';cursor.style.top=cy+'px';
+  });
+  function animC(){
+    rx+=(cx-rx)*.12;ry+=(cy-ry)*.12;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+    requestAnimationFrame(animC);
+  }
+  animC();
+  document.querySelectorAll('a,button,.service-card,.step,.inspira-card,.result-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('hovered'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('hovered'));
+  });
+}
+
+// ===== NAVBAR =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>60));
+
+// ===== BURGER =====
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+if(burger&&navLinks){
+  burger.addEventListener('click',()=>{
+    navLinks.classList.toggle('open');
+    burger.classList.toggle('active');
+  });
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{
+    navLinks.classList.remove('open');burger.classList.remove('active');
+  }));
+}
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+// ===== REVEAL =====
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in-view');revObs.unobserve(e.target);}
+  });
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>revObs.observe(el));
+
+// ===== COUNTERS =====
+const counterObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.target);
+    const dec = parseInt(el.dataset.dec||'0');
+    let cur = 0;
+    const inc = target/60;
+    const t = setInterval(()=>{
+      cur = Math.min(cur+inc, target);
+      el.textContent = dec ? cur.toFixed(dec) : Math.floor(cur);
+      if(cur>=target) clearInterval(t);
+    },30);
+    counterObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>counterObs.observe(el));
+</script>
+</body>
+</html>
